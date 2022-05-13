@@ -23,4 +23,4 @@
 - [ ] Add a check for when the keyfile exists, but it has no data
 - [ ] Prevent the output file from even being created in bench+stream mode
 - [x] Add print for "encrypting in normal mode"
-- [ ] Move this huge README to a Github Wiki
+- [x] Move this huge README to a Github Wiki
