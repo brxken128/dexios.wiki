@@ -6,4 +6,4 @@ Dexios is a command-line file encryption utility, suitable for encrypting files 
 
 It uses `AES-256-GCM` encryption with `argon2id` to generate the encryption key.
 
-It has been tested on Void Linux, Fedora 36, and Ubuntu - more platforms will be tested in the future.
+It has been tested on Void Linux, Fedora 36, Ubuntu, and FreeBSD 13.
