@@ -1,5 +1,3 @@
-## Usage Examples
-
 To encrypt a file, and show the hash of the encrypted (output) file for verification later on:
 
 `dexios -eH test.txt test.enc`

@@ -1,5 +1,3 @@
-## Checksums
-
 Hashing mode uses `Blake3` for verification, due to it's speed, security and regular updates. (very ideal for this use case).
 
 This was originally `sha3-512` in versions 3.x.x and below, and was `KangarooTwelve` in 4.x.x (via the `tiny_keccak` crate) but since v5 it has been changed to Blake3 for a number of reasons.

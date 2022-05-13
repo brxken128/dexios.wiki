@@ -1,5 +1,3 @@
-## Choosing a Key
-
 Use a strong password, if you're planning to use an entered one.
 
 `dd` can provide a suitable keyfile if you'd prefer a higher level of security:

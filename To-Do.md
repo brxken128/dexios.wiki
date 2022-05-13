@@ -1,5 +1,3 @@
-## To Do
-
 - [x] Error handling
 - [x] Ensure the encryption and decryption functions are air-tight
 - [x] Add a secure-erase function for the input/source file

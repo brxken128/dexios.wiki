@@ -1,5 +1,3 @@
-## Installing notes
-
 To install Dexios, there are two main options.
 
 Firstly, you can install via `cargo` with `cargo install dexios`, or you may download the binary from the release page (make sure you mark it as executable, otherwise it won't run!). 
