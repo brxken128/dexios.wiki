@@ -1,0 +1,28 @@
+## To Do
+
+- [x] Error handling
+- [x] Ensure the encryption and decryption functions are air-tight
+- [x] Add a secure-erase function for the input/source file
+- [x] Run some more tests, specifically on large files
+- [x] Test keyfile functionality
+- [x] Don't show stdin text when entering password inside of the terminal
+- [x] Add checks for output files so we don't overwrite any by mistake
+- [x] Hash the file before encryption and after decryption, so the user can confirm the data is *exactly* the same
+- [x] Use clap subcommands instead of arguments to make it easier to use
+- [x] Optimise reading the input/output files, so less disk usage
+  - [x] Find a way to encrypt **large** files (larger than the system's memory)
+  - [x] Optimise memory usage in general too
+- [x] Further optimise the reading and handling of the data, especially in memory.
+  - [x] Larger files in `hashing` mode will cause `dexios` to force quit, due to absurdly high memory usage. This is because the data is being copied in memory multiple times, instead of re-using the same buffer. I believe this needs a `Cursor` to resolve, and a patch will be released once I have found the best solution.
+- [x] Refactor/split everything into semi-specialised files, to make the codebase more maintainable
+- [x] Add benchmarking switch that doesn't write to the disk
+- [ ] Manually `zeroize` sensitive data in RAM
+- [ ] Add nice error handling for AES-GCM functions
+- [x] AES-GCM stream with [StreamLE31](https://docs.rs/aead/latest/aead/stream/struct.StreamLE31.html)
+  - [x] Use a clap argument
+    - [x] It'll be primarily used for files larger than (system memory/2.2)
+- [ ] Unify rng (maybe OsRng?)
+- [ ] Add a check for when the keyfile exists, but it has no data
+- [ ] Prevent the output file from even being created in bench+stream mode
+- [x] Add print for "encrypting in normal mode"
+- [ ] Move this huge README to a Github Wiki
