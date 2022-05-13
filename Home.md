@@ -1,4 +1,4 @@
-Welcome to the Dexios wiki!
+Welcome to the Dexios wiki! Here you will find a lot of information about the project, including: how to use it, best practices, performance metrics and much more. Please view the list of pages to find what you're looking for!
 
 ## What is Dexios?
 
