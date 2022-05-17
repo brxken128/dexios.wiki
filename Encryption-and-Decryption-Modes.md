@@ -1,6 +1,6 @@
 ## Stream Encryption
 
-Streaming functions do not support hashing mode (yet!), and the argument will be ignored if you pass it. This is due to the file likely not fitting into RAM, which is necessary to calculate the hash.
+Streaming mode now has support enabled for hashing your file!
 
 Files encrypted in streaming mode will need to subsequently be decrypted in streaming mode. **The streaming/non-streaming modes are not interchangable.**
 

@@ -1,5 +1,7 @@
 Hashing mode uses `Blake3` for verification, due to it's speed, security and regular updates. (very ideal for this use case).
 
+We hash the **encrypted** file (after encryption and before/during decryption). This is to ensure that your file wasn't tampered with between encrypting it and decrypting it. If the hash isn't the same then something *very* bad has happened.
+
 This was originally `sha3-512` in versions 3.x.x and below, and was `KangarooTwelve` in 4.x.x (via the `tiny_keccak` crate) but since v5 it has been changed to Blake3 for a number of reasons.
 
 The `tiny_keccak` crate hasn't received updates in a long while, and is no longer actively maintained.
