@@ -17,7 +17,7 @@ All other cryptographic functions are deemed secure, but they don't protect your
 
 ## Tested Operating Systems
 
-| OS | Working? |
+| OS | Working |
 |----|----------|
 Void Linux | :white_check_mark: |
 Fedora 35 | :white_check_mark: |
