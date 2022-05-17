@@ -1,3 +1,11 @@
+To just encrypt a file:
+
+`dexios -e test.txt test.enc`
+
+To just decrypt a file:
+
+`dexios -d test.enc test.txt`
+
 To encrypt a file, and show the hash of the encrypted (output) file for verification later on:
 
 `dexios -eH test.txt test.enc`
@@ -13,10 +21,6 @@ To encrypt a file, and erase the original file:
 To use a keyfile for encryption:
 
 `dexios -ek keyfile test.txt test.enc`
-
-To encrypt a **large** file:
-
-`dexios -esk keyfile test.txt test.enc`
 
 To encrypt all `.mp4` files in a directory, we can use `find`. This works a LOT better with a keyfile/environment variable key as you will have to input the password manually each time otherwise. It will append `.enc` to the end of your files. You can remove `-maxdepth 1` to make this run recursively.
 
