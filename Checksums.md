@@ -18,11 +18,12 @@ Version 6 removed JSON entirely, and dropped `base64`, which really shows in the
 
 The time was determined via `/usr/bin/time -f "%e"`
 
-| Version     | -eHyk       | -dHyk       |
-| ----------- | ----------- | ----------- |
-| 3.2.8       | 44.37s      | 40.91s      |
-| 4.0.0       | 23.70s      | 30.43s      |
-| 5.0.0       | 22.48s      | 28.66s      |
-| 5.0.2       | 20.14s      | 21.26s      |
-| 5.0.9       | 19.31s      | 18.92s      |
-| 6.0.0       | 11.74s      | 11.59s      |
+| Version     | -eHyk       | -dHyk       | Stream? |
+| ----------- | ----------- | ----------- | ------- |
+| 3.2.8       | 44.37s      | 40.91s      | :x:     |
+| 4.0.0       | 23.70s      | 30.43s      | :x:     |
+| 5.0.0       | 22.48s      | 28.66s      | :x:     |
+| 5.0.2       | 20.14s      | 21.26s      | :x:     |
+| 5.0.9       | 19.31s      | 18.92s      | :x:     |
+| 6.0.0       | 11.74s      | 11.59s      | :x:     |
+| 6.4.8       | 5.61s       | 5.35s       | :white_check_mark: |
