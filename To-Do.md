@@ -25,3 +25,5 @@
 - [x] Add print for "encrypting in normal mode"
 - [x] Move this huge README to a Github Wiki
 - [ ] Test blake3's multithreading to see performance benefits
+- [ ] Panic error handling (especially on encrypt/decrypt)
+- [ ] Support for steganography
