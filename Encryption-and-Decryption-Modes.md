@@ -10,4 +10,4 @@ Streaming mode cannot be used on files with sizes <= 1mb (it will redirect your 
 
 As of version 6.4.7, the previous "normal" mode has been renamed to memory mode. Streaming encryption has been optimised and it is lighter on system resources, and a fair amount faster (it took roughly half the speed to encrypt a file, in my testing). 
 
-It can still be used with `-m`, and support will not be removed, but it will no longer receive performance updates.
+It can still be used manually with `-m`, and support will not be removed, but it will no longer receive performance updates. There is rarely a need to use memory mode manually, as Dexios will detect if your file requires it (based on the size of the file).
