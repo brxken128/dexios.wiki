@@ -17,8 +17,6 @@
 - [x] Manually `zeroize` sensitive data in RAM
 - [x] Add nice error handling for AES-GCM functions
 - [x] AES-GCM stream with [StreamLE31](https://docs.rs/aead/latest/aead/stream/struct.StreamLE31.html)
-  - [x] Use a clap argument
-    - [x] It'll be primarily used for files larger than (system memory/2.2)
 - [x] Unify rng (maybe OsRng?)
 - [x] Add a check for when the keyfile exists, but it has no data
 - [ ] Prevent the output file from even being created in bench+stream mode
@@ -28,3 +26,7 @@
   - [x] It was slower so it will not be implemented
 - [x] Panic error handling (especially on encrypt/decrypt)
 - [ ] Support for steganography
+- [ ] Colored output
+  - [ ] Maybe for errors too - `color_eyre`
+- [ ] Test more OSes
+- [ ] Look into alternatives for `rpassword` that don't involve serde
