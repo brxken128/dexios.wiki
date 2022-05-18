@@ -32,3 +32,5 @@
 - [ ] Look into alternatives for `rpassword` that don't involve serde
 - [ ] Github Actions for cargo publish + uploading a release of Dexios
 - [ ] Cross-platform building with GA (freebsd especially)
+- [ ] Add an option for --erase x to set the amount of passes
+  - [ ] Default value = 16
