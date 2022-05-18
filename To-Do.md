@@ -27,3 +27,6 @@
 - [ ] Test blake3's multithreading to see performance benefits
 - [ ] Panic error handling (especially on encrypt/decrypt)
 - [ ] Support for steganography
+- [ ] Make a hash-stream function for decrypt mode, which gets the hash beforehand and confirms with the user that they'd like to decrypt
+  - [ ] Do this before reading the user's key
+  - [ ] Similar to decrypt memory mode
