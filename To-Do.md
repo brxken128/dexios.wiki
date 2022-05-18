@@ -30,3 +30,5 @@
   - [ ] Maybe for errors too - `color_eyre`
 - [ ] Test more OSes
 - [ ] Look into alternatives for `rpassword` that don't involve serde
+- [ ] Github Actions for cargo publish + uploading a release of Dexios
+- [ ] Cross-platform building with GA (freebsd especially)
