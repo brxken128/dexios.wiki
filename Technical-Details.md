@@ -18,6 +18,8 @@ On encryption, the 16 byte salt (used for [hashing](#password-hashing)) and the 
 
 For decryption, the 16 byte salt (used for [hashing](#password-hashing)) and the 8 byte nonce are read - in that order. Next, Dexios reads the remaining part of the encrypted file in 1MB blocks + 16 bytes, to account for the GCM tag. Each "block" is read, decrypted, written, and then hashed with BLAKE3 (if the option is selected).
 
+Hashing was not implemented in stream mode in the same way it's implemented in memory mode (in regards to decryption) - this is because of performance issues (especially on slower disks). It would cause the encrypted file to be read twice in total, instead of just the once, so it was decided against. Reading a (possibly large) file from a HDD can be slow enough, and that's not including the second read. Caching and such could help, but it's not a guarantee and not something I'd personally be willing to rely on. Instead, the file is hashed at the same time as the decryption, and the hash is printed at the end. If the hash doesn't match - something really must've gone wrong.
+
 ### Memory Mode
 
 In memory mode, the nonce is static and 12 bytes long, as the data is encrypted all in one pass.
