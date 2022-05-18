@@ -14,19 +14,17 @@
   - [x] Larger files in `hashing` mode will cause `dexios` to force quit, due to absurdly high memory usage. This is because the data is being copied in memory multiple times, instead of re-using the same buffer. I believe this needs a `Cursor` to resolve, and a patch will be released once I have found the best solution.
 - [x] Refactor/split everything into semi-specialised files, to make the codebase more maintainable
 - [x] Add benchmarking switch that doesn't write to the disk
-- [ ] Manually `zeroize` sensitive data in RAM
-- [ ] Add nice error handling for AES-GCM functions
+- [x] Manually `zeroize` sensitive data in RAM
+- [x] Add nice error handling for AES-GCM functions
 - [x] AES-GCM stream with [StreamLE31](https://docs.rs/aead/latest/aead/stream/struct.StreamLE31.html)
   - [x] Use a clap argument
     - [x] It'll be primarily used for files larger than (system memory/2.2)
-- [ ] Unify rng (maybe OsRng?)
-- [ ] Add a check for when the keyfile exists, but it has no data
+- [x] Unify rng (maybe OsRng?)
+- [x] Add a check for when the keyfile exists, but it has no data
 - [ ] Prevent the output file from even being created in bench+stream mode
 - [x] Add print for "encrypting in normal mode"
 - [x] Move this huge README to a Github Wiki
-- [ ] Test blake3's multithreading to see performance benefits
-- [ ] Panic error handling (especially on encrypt/decrypt)
+- [x] Test blake3's multithreading to see performance benefits
+  - [x] It was slower so it will not be implemented
+- [x] Panic error handling (especially on encrypt/decrypt)
 - [ ] Support for steganography
-- [ ] Make a hash-stream function for decrypt mode, which gets the hash beforehand and confirms with the user that they'd like to decrypt
-  - [ ] Do this before reading the user's key
-  - [ ] Similar to decrypt memory mode
