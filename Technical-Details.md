@@ -1,0 +1,51 @@
+## Password Hashing
+
+Password hashing is done with `argon2id`. It uses a 16-byte salt to derive the encryption key. Once a key has been hashed, it is dropped and zeroed out via the `secrecy` crate to ensure it stays in memory no longer than required.
+
+### Handling the Hash
+
+The hash is wrapped in a `Secret<>`, which means it can only be exposed when called for in the program. It is only ever exposed to the `AesGcm` cipher, and it is dropped right after. The `secrecy` crate implements a zeroize-on-drop routine, where the data is safely zeroed once dropped.
+
+## Encryption
+
+Encryption is done with `AES-256-GCM`, using the key derived from `argon2id`.
+
+### Stream Mode
+
+The nonce is 8 bytes long when stored. The stream encryptor dynamically changes the nonce, based on a 31-bit little endian counter and a 1-bit "last block" flag. Those last 32 bits (4 bytes) are appended to the 8 byte nonce - making the total nonce length 12 bytes. This is done by the stream encryptor to ensure that identical data will not be encrypted with the same nonce.
+
+On encryption, the 16 byte salt (used for [hashing](#password-hashing)) and the 8 byte nonce are written to the start of the file - in that order. Then, Dexios reads the source file in 1MB blocks (1048576 bytes), and encrypts them using an LE31 stream encryptor. Each "block" is read, encrypted, written, and then hashed with BLAKE3 (if the option is selected). The salt and the nonce are always the same size, so we can avoid having to serialise/deserialise the data. This had a lot of [performance benefits](Checksums.md#performance).
+
+For decryption, the 16 byte salt (used for [hashing](#password-hashing)) and the 8 byte nonce are read - in that order. Next, Dexios reads the remaining part of the encrypted file in 1MB blocks + 16 bytes, to account for the GCM tag. Each "block" is read, decrypted, written, and then hashed with BLAKE3 (if the option is selected).
+
+### Memory Mode
+
+In memory mode, the nonce is static and 12 bytes long, as the data is encrypted all in one pass.
+
+On encryption, the data is read from the source file and placed into a `Vec<u8>` before being encrypted. The 16 byte salt (used for [hashing](#password-hashing)), the 12 byte nonce and then the encrypted data are all written to the file - in that order. If hashing mode is selected, the salt, nonce and data will be hashed and the BLAKE3 hash will be printed.
+
+On decryption, the 16 byte salt (used for [hashing](#password-hashing)) and the 8 byte nonce are read - in that order. Dexios reads the remainder of the file into a `Vec<u8>`, before decrypting it and writing the plaintext bytes to the output file. If hashing mode is selected, the salt, nonce and data will be hashed with BLAKE3 before it is decrypted and written - giving the user a prompt to continue with decryption (provided the hash matches).
+
+## Obtaining the Password
+
+All keys are wrapped in a `Secret<>`, provided by the [secrecy crate](https://docs.rs/secrecy/latest/secrecy/). This ensures that data does not leak, is not copied and is zeroed on drop. It only stays in memory for as long as it needs to.
+
+Once obtained, passwords are then safely transported to the `argon2id` function. See [Password Hashing](#password-hashing) for more information.
+
+### Reading from the Terminal
+
+While reading from the terminal, the passwords are stored as `String`s.
+
+On encryption, where you need to enter the password twice, they are compared. The `String` used for validation is safely zeroed out, and the original is consumed into a `Vec<u8>`.
+
+On decryption, the password is only entered once, and it is consumed into a `Vec<u8>`.
+
+The `Vec<u8>` containing the key is wrapped into a `Secret<Vec>`, which takes ownership of the value.
+
+### Reading from a Keyfile
+
+The keyfile is opened, and it's contents are read into a `Vec<u8>`. The `Vec<u8>` is then wrapped into a `Secret<Vec>`, which takes ownership of the value.
+
+### Reading from Environment Variables
+
+The `DEXIOS_KEY` environment variable is checked (to see if it exists) - if so, the contents are read into a `String`. It is then consumed into a `Vec<u8>`, which finally gets wrapped into a `Secret<Vec>`. This may seem cumbersome, but there are no copies or clones of the data, meaning it is safe.
