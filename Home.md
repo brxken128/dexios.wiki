@@ -13,7 +13,7 @@ The [AES-GCM crate](https://github.com/RustCrypto/AEADs/tree/master/aes-gcm) has
 
 `argon2` is regarded as the most secure password hashing algorithm at the time being, due to how resistant it is to cracking - that's why we use it! It's especially ideal while dealing with low-entropy inputs, such as human-selected passwords.
 
-All other cryptographic functions are deemed secure, but they don't protect your data, so any vulnerabilities in them would not have a detrimental effect on the security and integrity of your data.
+All other cryptographic functions are deemed secure - but they don't protect your data, so any vulnerabilities in them would not have a detrimental effect on the security and integrity of said data.
 
 ## Tested Operating Systems
 
