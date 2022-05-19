@@ -34,4 +34,6 @@ To decrypt all `.mp4.enc` files in a directory, and remove the `.enc` suffix:
 
 `find . -type f -iname "*.mp4.enc" -exec sh -c 'dexios -dk keyfile "$0" "${0%.enc}"' {} \;`
 
+Here is a screenshot of Dexios in action! The performance is great, and the checksums match meaning the file is exactly the same as it was before encryption.
+
 ![Dexios in action](assets/dexios-in-action.jpg)
