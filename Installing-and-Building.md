@@ -15,3 +15,9 @@ As mentioned in the [AES-GCM crate docs](https://docs.rs/aes-gcm/latest/aes_gcm/
 Change native to whichever CPU family/model you are going to be running the code on, if it's going to be ran on a different machine.
 
 `gcc` is required for building.
+
+## Downloading and running a pre-compiled binary
+
+The [Github Releases](https://github.com/brxken128/dexios/releases) page contains pre-compiled binaries, generated with Github Actions. These are ideal if you don't want to go through the hassle of building, and they should run on any system (provided the architecture matches). They are the exact same binaries from Github Actions, so we can ensure they haven't been tampered with. 
+
+We encourage users to check the hash provided in the GA Workflow, and compare with the file you have downloaded.
