@@ -6,6 +6,10 @@ To just decrypt a file:
 
 `dexios -d test.enc test.txt`
 
+To just erase a file:
+
+`dexios erase test.txt`
+
 To encrypt a file, and show the hash of the encrypted (output) file for verification later on:
 
 `dexios -eH test.txt test.enc`
