@@ -36,4 +36,4 @@ To decrypt all `.mp4.enc` files in a directory, and remove the `.enc` suffix:
 
 Here is a screenshot of Dexios in action! The performance is great, and the checksums match meaning the file is exactly the same as it was before encryption.
 
-![Dexios in action](assets/dexios-in-action.jpg)
+![Dexios in action](assets/dexios-in-action.png)
