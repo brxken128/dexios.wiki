@@ -35,3 +35,9 @@
 - [ ] Cross-platform building with GA (freebsd especially)
 - [x] Add an option for --erase x to set the amount of passes
   - [x] Default value = 16
+- [ ] Possibly protect memory-mode raw data with Secret<>
+- [ ] Make get_file_bytes return a `Secret<Vec<u8>>`, to protect all read data
+- [ ] Make get_password_with_validation return a `Secret<Vec<u8>>`
+  - [ ] Make all sensitive data returned directly as a `Secret`, so we don't have to rely on the calling function doing so
+- [ ] Overhaul keyfile handling (stop relying on an empty string in key.rs)
+- [ ] Add a mode for forcing password-entry via the terminal (e.g. --pass)
