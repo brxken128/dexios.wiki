@@ -33,3 +33,5 @@ To encrypt all `.mp4` files in a directory, and remove the original files once e
 To decrypt all `.mp4.enc` files in a directory, and remove the `.enc` suffix:
 
 `find . -type f -iname "*.mp4.enc" -exec sh -c 'dexios -dk keyfile "$0" "${0%.enc}"' {} \;`
+
+![Dexios in action](assets/dexios-in-action.jpg)
