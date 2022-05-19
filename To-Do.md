@@ -31,6 +31,7 @@
 - [ ] Test more OSes
 - [ ] Look into alternatives for `rpassword` that don't involve serde
 - [ ] Github Actions for cargo publish + uploading a release of Dexios
+  - [ ] sha256sum the file within the action, so users can compare the hashes
 - [ ] Cross-platform building with GA (freebsd especially)
 - [x] Add an option for --erase x to set the amount of passes
   - [x] Default value = 16
