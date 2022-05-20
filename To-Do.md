@@ -41,3 +41,6 @@
   - [x] Make all sensitive data returned directly as a `Secret`, so we don't have to rely on the calling function doing so
 - [ ] Overhaul keyfile handling (stop relying on an empty string in key.rs)
 - [x] Add a mode for forcing password-entry via the terminal (e.g. --pass)
+- [ ] Implement an option for XChaCha20-Poly1305
+  - [ ] In both stream and memory mode
+  - [ ] Look at making it the default (with a -g switch for GCM)
