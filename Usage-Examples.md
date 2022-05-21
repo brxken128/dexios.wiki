@@ -10,6 +10,10 @@ To just erase a file:
 
 `dexios erase test.txt`
 
+To encrypt a file using `AES-256-GCM`:
+
+`dexios -eg test.txt test.enc`
+
 To encrypt a file, and show the hash of the encrypted (output) file for verification later on:
 
 `dexios -eH test.txt test.enc`
