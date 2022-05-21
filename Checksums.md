@@ -16,6 +16,8 @@ Tests were ran on a system with a Ryzen 7 3700x and 16gb of 3000MHz RAM - runnin
 
 Version 6 removed JSON entirely, and dropped `base64`, which really shows in the performance metrics.
 
+This is using AES-256-GCM.
+
 The time was determined via `/usr/bin/time -f "%e"`
 
 | Version     | -eHyk       | -dHyk       | Stream? |
