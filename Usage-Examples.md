@@ -10,6 +10,14 @@ To just erase a file:
 
 `dexios erase test.txt`
 
+To pack and encrypt a folder:
+
+`dexios pack encrypt test/ file.encrypted`
+
+To decrypt and unpack a folder:
+
+`dexios pack decrypt file.encrypted test/`
+
 To encrypt a file using `AES-256-GCM`:
 
 `dexios -eg test.txt test.enc`
