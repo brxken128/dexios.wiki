@@ -1,5 +1,7 @@
 As of version 7.5.0, Dexios has the ability to encrypt and decrypt a directory (with a recursive switch!)
 
+A keyfile/environment variable is **heavily** recommended for this mode, otherwise you will be prompted to enter a password after compression, but before encryption/decryption.
+
 You may use this with the command:
 
 `dexios pack encrypt test/ file.encrypted`
