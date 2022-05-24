@@ -46,3 +46,5 @@
   - [x] Look at making it the default (with a -g switch for GCM)
 - [ ] Standardise some functions
   - [ ] Remove useless stuff in `file.rs` including a lot of the random bufreaders
+- [ ] Add switch to decrypt from a detached/dumped header
+  - [ ] Would involve seeking/reading x bytes and discarding output until start of data (salt+nonce length for specific mode)
