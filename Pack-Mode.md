@@ -16,4 +16,8 @@ You can also exclude a pattern with the `--exclude="*.txt"` option (in encrypt m
 
 For example, if you wanted to encrypt all files in `Downloads` recursively, but ignore `.mp4` files:
 
-`dexios pack -r --exclude=".mp4" encrypt Downloads/ downloads.enc`
+`dexios pack -r --exclude="*.mp4" encrypt Downloads/ downloads.enc`
+
+If you wanted to recursively encrypt the `Downloads` folder with a keyile, using AES-256-GCM, and showing the hash of the file once it's complete (while skipping all prompts):
+
+`dexios pack -r encrypt -Hgyk keyfile Downloads/ downloads.enc`
