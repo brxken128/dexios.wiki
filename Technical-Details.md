@@ -89,3 +89,11 @@ First, the zip file is decrypted as a temporary file with a random 8 character a
 We then open the temporary zip file for reading, recreate the directory structure within the output directory, and extract each file to the correct path within the output directory.
 
 Once all of the files have been successfully extracted, we securely erase the temporary zip file. This again uses 8 passes of the [secure erase](#secure-erase) feature.
+
+## Performance Notes
+
+Please note that performance is heavily dependent on your hardware - mostly disk speed. Dexios has had a *lot* of performance optimisations applied throughout the versions, but we're getting to the point where the main factor is disk speed.
+
+To see this for yourself, run one command without the `-b` switch, and the very same command with the `-b` switch.
+
+We will continue to optimise Dexios where possible.
