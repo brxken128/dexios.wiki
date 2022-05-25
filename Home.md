@@ -6,7 +6,6 @@ Dexios is a command-line file encryption utility, suitable for encrypting files 
 
 It uses `XChaCha20-Poly1305` encryption by default, or `AES-256-GCM` with the `-g` switch. `argon2id` is used to generate the encryption key.
 
-
 ## Security Notices
 
 The [AES-GCM crate](https://github.com/RustCrypto/AEADs/tree/master/aes-gcm) has received a security audit by NCC group, with no significant findings. You can view the audit [here](https://research.nccgroup.com/2020/02/26/public-report-rustcrypto-aes-gcm-and-chacha20poly1305-implementation-review/).

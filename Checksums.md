@@ -14,12 +14,6 @@ The `k12` crate is ideal for this situation - but it is rather immature compared
 
 You can use this by running `dexios hash test.enc`. It can also be ran on any file you'd like - encrypted or not.
 
-It can use memory or stream mode, and implements the same checking that `encrypt.rs` and `decrypt.rs` implement to automatically detect whether or not the file should be hashed in memory or stream mode.
-
-There are optional `-s` and `-m` switches, but `-s` will redirect you to memory mode if your file isn't large enough. There is no way around this that doesn't involve changing the stream `BLOCK_SIZE` in `global.rs`. This will decrease performance of hashing, encrypting and decrypting.
-
-The hashes provided by memory and stream modes are the same, and they are compatible with one another (only in standalone hashing mode).
-
 ### Performance
 
 Tests were ran on a system with a Ryzen 7 3700x and 16gb of 3000MHz RAM - running Void Linux. The file used was originally 3.5GiB, and it was stored on a Cruicial MX500 SSD.

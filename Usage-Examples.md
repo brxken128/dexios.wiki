@@ -18,7 +18,7 @@ To decrypt and unpack a folder:
 
 `dexios pack decrypt file.encrypted test/`
 
-To encrypt a file using `AES-256-GCM`:
+To encrypt a file using `AES-256-GCM` (note: you do not need to specify `-g` when decrypting):
 
 `dexios -eg test.txt test.enc`
 
@@ -26,7 +26,7 @@ To encrypt a file, and show the hash of the encrypted (output) file for verifica
 
 `dexios -eH test.txt test.enc`
 
-To decrypt a file, and show the hash of the encrypted file beforehand (to compare with the hash generated above):
+To decrypt a file, and show the hash of the encrypted file (to compare with the hash generated above):
 
 `dexios -dH test.enc test.txt`
 

@@ -30,9 +30,6 @@
   - [ ] Maybe for errors too - `color_eyre`
 - [ ] Test more OSes
 - [ ] Look into alternatives for `rpassword` that don't involve serde
-- [ ] Github Actions for cargo publish + uploading a release of Dexios
-  - [ ] sha256sum the file within the action, so users can compare the hashes
-- [ ] Cross-platform building with GA (freebsd especially)
 - [x] Add an option for --erase x to set the amount of passes
   - [x] Default value = 16
 - [x] Possibly protect memory-mode raw data with Secret<>
@@ -44,7 +41,9 @@
 - [x] Implement an option for XChaCha20-Poly1305
   - [x] In both stream and memory mode
   - [x] Look at making it the default (with a -g switch for GCM)
-- [ ] Standardise some functions
-  - [ ] Remove useless stuff in `file.rs` including a lot of the random bufreaders
-- [ ] Add switch to decrypt from a detached/dumped header
-  - [ ] Would involve seeking/reading x bytes and discarding output until start of data (salt+nonce length for specific mode)
+- [x] Standardise some functions
+  - [x] Remove useless stuff in `file.rs` including a lot of the random bufreaders
+- [x] Add switch to decrypt from a detached/dumped header
+  - [x] Would involve seeking/reading x bytes and discarding output until start of data (salt+nonce length for specific mode)
+- [ ] Possibly add checks to header functions to ensure that any headers involved belong to dexios
+  - [ ] With the indentifying `0xDE` as their first two bytes
