@@ -10,6 +10,10 @@ To just erase a file:
 
 `dexios erase test.txt`
 
+To list all possible AEADs:
+
+`dexios list aead`
+
 To pack and encrypt a folder:
 
 `dexios pack encrypt test/ file.encrypted`
@@ -18,9 +22,9 @@ To decrypt and unpack a folder:
 
 `dexios pack decrypt file.encrypted test/`
 
-To encrypt a file using `AES-256-GCM` (note: you do not need to specify `-g` when decrypting):
+To encrypt a file using `AES-256-GCM` (note: you do not need to specify `-a` when decrypting):
 
-`dexios -eg test.txt test.enc`
+`dexios -ea2 test.txt test.enc`
 
 To encrypt a file, and show the hash of the encrypted (output) file for verification later on:
 

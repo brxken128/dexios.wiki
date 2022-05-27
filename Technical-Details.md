@@ -1,10 +1,10 @@
 ## Password Hashing
 
-Password hashing is done with `argon2id`. It uses a 16-byte salt to derive the encryption key. Once a key has been hashed, it is dropped and zeroed out via the `secrecy` crate to ensure it stays in memory no longer than required.
+Password hashing is done with `argon2id`. It uses a 16-byte salt to derive the encryption key. Once a key has been hashed, it is dropped and zeroed out via the `zeroize` crate to ensure it stays in memory no longer than required.
 
 ### Handling the Hash
 
-The hash is wrapped in a `Secret<>`, which means it can only be exposed when called for in the program. It is only ever exposed to the `AesGcm` cipher, and it is dropped right after. The `secrecy` crate implements a zeroize-on-drop routine, where the data is safely zeroed once dropped.
+The hash is wrapped in a `Secret<>`, which means it can only be exposed when called for in the program. It is only ever exposed to the cryptographic ciphers, and it is dropped right after. We use a custom `Secret<>` wrapper which implements zeroize-on-drop, to ensure that all sensitive information is removed from memory once it is no longer required.
 
 ## Encryption
 
@@ -27,7 +27,7 @@ On decryption, the 16 byte salt (used for [hashing](#password-hashing)) and the 
 
 ## Obtaining the Key
 
-All keys are wrapped in a `Secret<>`, provided by the [secrecy crate](https://docs.rs/secrecy/latest/secrecy/). This ensures that data does not leak, is not copied and is zeroed on drop. It only stays in memory for as long as it needs to.
+All keys are wrapped in a `Secret<>`. This ensures that data does not leak, is not copied and is zeroed on drop. It only stays in memory for as long as it needs to.
 
 The key is checked, once, to ensure that it is not empty.
 
@@ -35,7 +35,7 @@ Once the length has been validated, keys are then safely transported to the `arg
 
 ### Reading from the Terminal
 
-While reading from the terminal, the passwords are stored as `String`s.
+While reading from the terminal, the passwords are stored as `String`s. We use `termion` to handle password entry, this way your input is hidden.
 
 On encryption, where you need to enter the password twice, they are compared. The `String` used for validation is safely zeroed out, and the original is consumed into a `Vec<u8>`.
 
@@ -58,6 +58,10 @@ Due to the nature of SSDs and their controllers (wear levelling and such), it's 
 First we generate enough random bytes to fill the file, seeded by the system. Those random bytes are then written over the file, covering all of the previous data. This is repeated 16 times (more if specified) to ensure the data is thoroughly gone. This may panic due to a lack of entropy - there's not much we can do in this case.
 
 Once the random bytes have been overwritten, we then overwrite all of the data one final time with just zeroes, before truncating the file length to 0. Afterwards, we remove the file using the system's methods (`unlink` on Unix and `DeleteFile` on Windows).
+
+## Secret Types
+
+We have implemented our own `Secret<>` type, that implements zeroize-on-drop. This ensures all sensitive information is securely zeroed-out once it is no longer required, and that the sensitive informatiton is only accessed when explicit calls are made. Our implementation was inspired by the `secrecy` crate's functionality, so I'd like to provide a huge thanks to the original creators.
 
 ## Directory "Packing"
 
@@ -110,5 +114,7 @@ Headers are restored by reading the first 64 bytes of the provided input file, a
 Please note that performance is heavily dependent on your hardware - mostly disk speed. Dexios has had a *lot* of performance optimisations applied throughout the versions, but we're getting to the point where the main factor is disk speed.
 
 To see this for yourself, run one command without the `-b` switch, and the very same command with the `-b` switch.
+
+Using `Deoxys-II-256` will result in degraded performance, please view the [Security Notices](https://github.com/brxken128/dexios/wiki#security-notices) for relevant information.
 
 We will continue to optimise Dexios where possible.
